@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Projeto Integrador - Mobilidade com Patinetes Elétricos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F7F6; /* Cinza muito claro */
+            color: #334155; /* Cinza ardósia escuro */
+        }
+        .card {
+            background-color: #FFFFFF; /* Branco */
+            border-radius: 0.75rem; /* 12px */
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.07), 0 4px 10px -6px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem; /* 24px */
+            margin-bottom: 2rem; /* 32px */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px; 
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; 
+            max-height: 350px;
+        }
+        .stat-value {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700; /* font-bold */
+            color: #2DD4BF; /* Verde-azulado vibrante */
+        }
+        .section-title {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 700; /* font-bold */
+            color: #2DD4BF; /* Verde-azulado vibrante */
+            margin-bottom: 1.5rem; /* 24px */
+            text-align: center;
+        }
+        .primary-accent-text { color: #2DD4BF; }
+        .secondary-accent-text { color: #38BDF8; }
+        .support-accent-text { color: #FACC15; }
+
+        .flow-diagram-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .flow-step {
+            background-color: #E0F2FE; /* light-blue-100 */
+            color: #0EA5E9; /* sky-500 */
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            min-width: 200px;
+        }
+        .flow-arrow {
+            font-size: 1.5rem; /* text-2xl */
+            color: #38BDF8; /* Azul céu claro */
+            transform: rotate(90deg);
+        }
+         @media (min-width: 768px) { /* md breakpoint */
+            .flow-diagram-container {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .flow-arrow {
+                transform: rotate(0deg);
+            }
+        }
+
+        .mockup-screen-container { /* Renomeado para evitar conflito com .mockup-screen dos estilos anteriores se existissem */
+            background-color: transparent; /* Fundo transparente */
+            border: none; /* Sem borda do container */
+            padding: 0; /* Sem padding do container */
+            margin: 0.5rem;
+            width: 210px; 
+            height: 420px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra subtil para dar profundidade */
+            overflow: hidden; 
+            border-radius: 1.5rem; /* Arredondamento da "moldura" do telemóvel */
+        }
+        .mockup-screen-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Para preencher o espaço, pode cortar um pouco se as proporções não baterem perfeitamente */
+            /* Tente 'object-fit: contain;' se preferir que toda a imagem apareça, mesmo que sobre espaço */
+            display: block;
+            border-radius: 1.375rem; /* Arredondamento ligeiramente menor que o container para a imagem não vazar */
+        }
+
+        .accordion-button {
+            background-color: #E0F2FE; 
+            color: #0EA5E9; 
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            text-align: left;
+            font-weight: 600;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid #BAE6FD; 
+        }
+        .accordion-content {
+            background-color: #F0F9FF; 
+            padding: 1rem;
+            border: 1px solid #BAE6FD;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+        }
+    </style>
+</head>
+<body class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+    <header class="text-center my-8 md:my-12">
+        <h1 class="text-4xl md:text-5xl font-bold primary-accent-text">Projeto Integrador: Mobilidade Urbana com Patinetes Elétricos</h1>
+        <p class="text-xl md:text-2xl secondary-accent-text mt-2">Uma Solução Inovadora para Ijuí</p>
+    </header>
+
+    <main>
+        <section id="contexto" class="card">
+            <h2 class="section-title">Contextualização: O Desafio da Mobilidade em Ijuí</h2>
+            <p class="text-center mb-6 text-lg">
+                A mobilidade urbana em Ijuí enfrenta desafios significativos. O Plano Diretor de Mobilidade Urbana (PlanMob-Ijuí) de 2011 previa <strong class="secondary-accent-text">45km de ciclovias</strong>, mas apenas <strong class="primary-accent-text">2km</strong> foram implementados até 2025. Este cenário, aliado ao aumento da motorização (de 15 mil para 30 mil veículos entre 2006 e 2016), intensifica a poluição e os congestionamentos.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-xl font-semibold secondary-accent-text mb-2 text-center">Ciclovias: Planejado vs. Realizado (km)</h3>
+                    <div class="chart-container" style="height:250px;">
+                        <canvas id="cicloviasChart"></canvas>
+                    </div>
+                </div>
+                <div class="text-center md:text-left">
+                    <h3 class="text-xl font-semibold secondary-accent-text mb-4">🎯 Objetivo do Projeto</h3>
+                    <p class="mb-4">Desenvolver um aplicativo móvel para melhorar a experiência de uso de serviços de compartilhamento de patinetes elétricos. O foco é fornecer localização em tempo real, monitoramento de bateria e aluguel via vouchers de créditos, visando aumentar a acessibilidade e eficiência do serviço.</p>
+                    <div class="p-4 rounded-lg bg-sky-50 border border-sky-200">
+                        <p class="font-semibold primary-accent-text">Alternativa Promissora:</p>
+                        <p>Patinetes elétricos surgem como solução para curtas distâncias, reduzindo emissões e dependência de combustíveis fósseis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metodologia" class="card">
+            <h2 class="section-title">Metodologia e Fluxo da Solução</h2>
+            <p class="text-center mb-6 text-lg">
+                O projeto utilizou uma abordagem combinada de Aprendizagem Baseada em Projetos (PBL) e Problemas (PrBL), resultando num protótipo de aplicativo focado na experiência do utilizador.
+            </p>
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold secondary-accent-text mb-3 text-center">📜 Etapas do Desenvolvimento</h3>
+                <ol class="flex flex-wrap justify-center gap-4 text-center">
+                    <li class="bg-emerald-50 text-emerald-700 p-3 rounded-lg font-medium shadow">1. Pesquisa</li>
+                    <li class="bg-emerald-50 text-emerald-700 p-3 rounded-lg font-medium shadow">2. Design</li>
+                    <li class="bg-emerald-50 text-emerald-700 p-3 rounded-lg font-medium shadow">3. Desenvolvimento</li>
+                    <li class="bg-emerald-50 text-emerald-700 p-3 rounded-lg font-medium shadow">4. Testes</li>
+                </ol>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold secondary-accent-text mb-4 text-center">🔄 Fluxo Principal do Aplicativo (Conceitual)</h3>
+                <div class="flow-diagram-container">
+                    <div class="flow-step">Início: Localização de Patinetes</div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-step">Login na Plataforma (Google)</div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-step">Aluguel: Desbloqueio e Navegação</div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-step">Fim da Viagem: Estacionamento</div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-step">Pagamento (Baseado no Uso)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="desenvolvimento" class="card">
+            <h2 class="section-title">Desenvolvimento e Protótipo</h2>
+            <p class="text-center mb-6 text-lg">
+                A solução foi prototipada utilizando Figma para o design da interface e tecnologias modernas para o desenvolvimento mobile.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-semibold secondary-accent-text mb-3">🛠️ Tecnologias Chave</h3>
+                    <ul class="space-y-2">
+                        <li class="p-3 bg-sky-50 border border-sky-200 rounded-lg"><strong class="primary-accent-text">React Native:</strong> Framework para desenvolvimento mobile multiplataforma (iOS e Android) com JavaScript e React.</li>
+                        <li class="p-3 bg-sky-50 border border-sky-200 rounded-lg"><strong class="primary-accent-text">Expo:</strong> Plataforma que simplifica o desenvolvimento e deployment de apps React Native, eliminando a necessidade de configurar Xcode ou Android Studio.</li>
+                        <li class="p-3 bg-sky-50 border border-sky-200 rounded-lg"><strong class="primary-accent-text">Figma:</strong> Ferramenta de design para criação e prototipação da interface do utilizador (UI) e experiência do utilizador (UX).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold secondary-accent-text mb-3">📱 Protótipo da Interface (Mockup)</h3>
+                    <p class="mb-2">As telas principais foram desenhadas para garantir uma experiência intuitiva (imagens fornecidas pelo utilizador):</p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li>Tela de Login</li>
+                        <li>Tela de Mapa</li>
+                        <li>Tela de Desbloqueio</li>
+                        <li>Tela de Carteira</li>
+                    </ul>
+                </div>
+            </div>
+            <h3 class="text-xl font-semibold secondary-accent-text mb-4 text-center">Visualização das Telas Principais</h3>
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-4">
+                <div class="mockup-screen-container">
+                    <img src="login.png" alt="Tela de Login do App Patinetes Elétricos">
+                </div>
+                <div class="mockup-screen-container">
+                    <img src="mapa.png" alt="Tela de Mapa do App Patinetes Elétricos">
+                </div>
+                <div class="mockup-screen-container">
+                     <img src="bloqueio.png" alt="Tela de Desbloqueio do App Patinetes Elétricos">
+                </div>
+                <div class="mockup-screen-container">
+                     <img src="carteira.png" alt="Tela de Carteira do App Patinetes Elétricos">
+                </div>
+            </div>
+        </section>
+
+        <section id="tecnico" class="card">
+            <h2 class="section-title">Hipóteses e Detalhes Técnicos</h2>
+            <p class="text-center mb-6 text-lg">
+                O projeto considerou aspetos cruciais de segurança, desempenho e integração para garantir uma aplicação robusta e eficiente.
+            </p>
+            <div class="space-y-3">
+                <div class="accordion-item">
+                    <button class="accordion-button" data-target="content-seguranca">
+                        <span>🛡️ Segurança</span>
+                        <span class="accordion-arrow transform transition-transform duration-300">▼</span>
+                    </button>
+                    <div id="content-seguranca" class="accordion-content hidden">
+                        <p><strong class="primary-accent-text">Autenticação JWT:</strong> Uso de JSON Web Tokens para autenticação segura e eficiente após o login. O token funciona como uma identidade digital temporária.</p>
+                        <p class="mt-2"><strong class="primary-accent-text">Controlo de Permissões:</strong> Modelo básico para distinguir utilizadores comuns (alunos) de administradores (professores) com base no domínio do e-mail institucional.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-button" data-target="content-desempenho">
+                        <span>⚡ Desempenho</span>
+                        <span class="accordion-arrow transform transition-transform duration-300">▼</span>
+                    </button>
+                    <div id="content-desempenho" class="accordion-content hidden">
+                        <p><strong class="primary-accent-text">Design Responsivo:</strong> Uso de Flexbox no React Native para adaptar a interface a diferentes tamanhos de tela.</p>
+                        <p class="mt-2"><strong class="primary-accent-text">Atualizações em Tempo Real:</strong> Consideração de WebSockets para atualizar a posição dos patinetes sem recarregar a página, minimizando latência.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-button" data-target="content-integracao">
+                        <span>🔗 Integração</span>
+                        <span class="accordion-arrow transform transition-transform duration-300">▼</span>
+                    </button>
+                    <div id="content-integracao" class="accordion-content hidden">
+                        <p><strong class="primary-accent-text">Comunicação Frontend-Backend:</strong> APIs RESTful ou GraphQL para troca de dados. Bibliotecas como Axios ou Fetch API no React Native.</p>
+                        <p class="mt-2"><strong class="primary-accent-text">Mapas Interativos:</strong> Integração com `react-native-maps` para exibição de mapas e localização em tempo real.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="validacao" class="card">
+            <h2 class="section-title">Validação, Análises e Feedback</h2>
+             <p class="text-center mb-6 text-lg">
+                Embora os testes formais com utilizadores externos não tenham sido conclusivos, algumas observações e análises de viabilidade foram realizadas.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-4 rounded-lg bg-amber-50 border border-amber-200">
+                    <h3 class="text-lg font-semibold support-accent-text mb-2">📢 Feedback Recebido (Testes Internos)</h3>
+                    <p>Observou-se que a comunicação da placa LoRa pode ser afetada em ambientes internos, causando lentidão na interface do utilizador.</p>
+                </div>
+                <div class="p-4 rounded-lg bg-teal-50 border border-teal-200">
+                    <h3 class="text-lg font-semibold primary-accent-text mb-2">⚙️ Viabilidade Técnica</h3>
+                    <p><strong class="secondary-accent-text">Performance:</strong> Mediana, devido à dependência de bibliotecas de mapas.</p>
+                    <p><strong class="secondary-accent-text">Escalabilidade:</strong> Excelente, graças ao uso de ferramentas consolidadas.</p>
+                    <p><strong class="secondary-accent-text">Segurança:</strong> Focada em JWT para autenticação.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="aprendizados" class="card">
+            <h2 class="section-title">Lições Aprendidas e Melhorias Futuras</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold secondary-accent-text mb-3">🧠 Principais Aprendizados</h3>
+                    <ul class="list-disc list-inside space-y-2 pl-4">
+                        <li>Figma é essencial para antecipar problemas de design.</li>
+                        <li>React Native agiliza o desenvolvimento multiplataforma.</li>
+                        <li>Expo simplifica a configuração de ambientes de desenvolvimento.</li>
+                        <li>Processos envolvendo créditos do utilizador exigem interfaces autoexplicativas.</li>
+                        <li>Login via domínio de e-mail simplifica a gestão de permissões.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold secondary-accent-text mb-3">🚀 Sugestões para Melhorias Futuras</h3>
+                    <ul class="list-disc list-inside space-y-2 pl-4">
+                        <li>Permitir login para utilizadores sem e-mail universitário.</li>
+                        <li>Integrar com sistemas de transporte público (jornadas multimodais).</li>
+                        <li>Usar machine learning para prever demanda e otimizar distribuição.</li>
+                        <li>Incluir dados de tráfego no mapa e tutoriais para novos utilizadores.</li>
+                        <li>Explorar blockchain para transações seguras.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center mt-12 py-8 border-t" style="border-color: #A1A1AA;">
+        <p class="text-sm text-slate-600">Infográfico baseado no relatório "Projeto Integrador: Ciência e Inovação" (UNIJUÍ, 2025).</p>
+    </footer>
+
+    <script>
+        const cicloviasData = {
+            labels: ['Ciclovias em Ijuí (km)'],
+            datasets: [
+                {
+                    label: 'Planejado (PlanMob 2011)',
+                    data: [45],
+                    backgroundColor: 'rgba(56, 189, 248, 0.6)', 
+                    borderColor: 'rgba(56, 189, 248, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Implementado (até 2025)',
+                    data: [2],
+                    backgroundColor: 'rgba(45, 212, 191, 0.6)', 
+                    borderColor: 'rgba(45, 212, 191, 1)',
+                    borderWidth: 1
+                }
+            ]
+        };
+
+        const cicloviasConfig = {
+            type: 'bar',
+            data: cicloviasData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Kilômetros (km)' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    title: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                return ''; 
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const cicloviasChartCtx = document.getElementById('cicloviasChart');
+        if (cicloviasChartCtx) {
+            new Chart(cicloviasChartCtx.getContext('2d'), cicloviasConfig);
+        }
+
+        
+        const accordionButtons = document.querySelectorAll('.accordion-button');
+        accordionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetId = button.getAttribute('data-target');
+                const content = document.getElementById(targetId);
+                const arrow = button.querySelector('.accordion-arrow');
+
+                if (content) {
+                    content.classList.toggle('hidden');
+                    arrow.classList.toggle('rotate-180');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
